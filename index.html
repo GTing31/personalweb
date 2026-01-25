@@ -1,586 +1,143 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>潘冠廷｜個人網站</title>
+    <title>潘冠廷 | 履歷與作品集</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <style>
-      :root {
-        --ink: #1d1f24;
-        --muted: #5a5f66;
-        --paper: #f6f1e7;
-        --accent: #c45a2b;
-        --accent-soft: #f1d4c5;
-        --cool: #2c4c63;
-        --line: #d8c9b6;
-        --card: rgba(255, 255, 255, 0.78);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        font-family: "LXGW WenKai TC", "Noto Serif TC", serif;
-        color: var(--ink);
-        background:
-          radial-gradient(900px 600px at 90% -10%, rgba(196, 90, 43, 0.18), transparent 60%),
-          radial-gradient(800px 700px at -10% 20%, rgba(44, 76, 99, 0.16), transparent 55%),
-          linear-gradient(180deg, #fbf7ef 0%, #f4ede2 55%, #f9f4ec 100%);
-        min-height: 100vh;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(transparent 0, rgba(0, 0, 0, 0.025) 1px, transparent 2px),
-          linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.025) 1px, transparent 2px);
-        background-size: 3px 3px;
-        opacity: 0.45;
-        pointer-events: none;
-        mix-blend-mode: multiply;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .page {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 40px 24px 80px;
-        position: relative;
-        z-index: 1;
-      }
-
-      .top-nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 36px;
-      }
-
-      .logo {
-        font-family: "Noto Serif TC", serif;
-        letter-spacing: 0.32em;
-        font-weight: 700;
-        font-size: 13px;
-        color: var(--cool);
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 18px;
-        font-size: 14px;
-      }
-
-      .nav-links a {
-        padding-bottom: 2px;
-        border-bottom: 1px solid transparent;
-        color: var(--muted);
-      }
-
-      .nav-links a:hover {
-        color: var(--accent);
-        border-bottom-color: var(--accent);
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 32px;
-        align-items: center;
-      }
-
-      .eyebrow {
-        text-transform: uppercase;
-        letter-spacing: 0.35em;
-        font-size: 12px;
-        color: var(--accent);
-      }
-
-      h1 {
-        font-family: "Noto Serif TC", serif;
-        font-size: clamp(36px, 6vw, 60px);
-        margin: 8px 0 12px;
-      }
-
-      .hero-tagline {
-        font-size: 16px;
-        letter-spacing: 0.12em;
-        color: var(--cool);
-      }
-
-      .hero-summary {
-        font-size: 18px;
-        color: var(--muted);
-        margin: 18px 0 24px;
-        max-width: 36ch;
-        line-height: 1.7;
-      }
-
-      .cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .btn {
-        padding: 10px 18px;
-        border-radius: 999px;
-        background: var(--accent);
-        color: #fff;
-        font-size: 14px;
-        letter-spacing: 0.08em;
-        border: 1px solid var(--accent);
-      }
-
-      .btn.ghost {
-        background: transparent;
-        color: var(--ink);
-        border-color: var(--line);
-      }
-
-      .hero-side {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      .info-card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 18px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      }
-
-      .label {
-        text-transform: uppercase;
-        letter-spacing: 0.22em;
-        font-size: 11px;
-        color: var(--cool);
-      }
-
-      .info-card p {
-        margin: 10px 0 0;
-        line-height: 1.6;
-      }
-
-      .contact-list {
-        list-style: none;
-        margin: 12px 0 0;
-        padding: 0;
-        display: grid;
-        gap: 8px;
-        font-size: 14px;
-        color: var(--muted);
-      }
-
-      .contact-list span {
-        color: var(--ink);
-        margin-right: 8px;
-      }
-
-      .card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 28px;
-        margin-top: 28px;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
-      }
-
-      .section-title {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 16px;
-        margin-bottom: 18px;
-      }
-
-      h2 {
-        font-size: 24px;
-        margin: 0;
-      }
-
-      .section-title p {
-        margin: 0;
-        color: var(--muted);
-      }
-
-      .split-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
-      }
-
-      .list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        gap: 14px;
-      }
-
-      .list li {
-        padding-bottom: 12px;
-        border-bottom: 1px dashed var(--line);
-        line-height: 1.7;
-      }
-
-      .list li:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-
-      .subhead {
-        margin: 18px 0 10px;
-        font-size: 18px;
-        color: var(--cool);
-      }
-
-      .timeline {
-        position: relative;
-        padding-left: 18px;
-        display: grid;
-        gap: 14px;
-      }
-
-      .timeline::before {
-        content: "";
-        position: absolute;
-        left: 4px;
-        top: 4px;
-        bottom: 4px;
-        width: 2px;
-        background: var(--accent-soft);
-      }
-
-      .timeline-item {
-        position: relative;
-        padding-left: 16px;
-      }
-
-      .timeline-item::before {
-        content: "";
-        position: absolute;
-        left: -2px;
-        top: 6px;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--accent);
-      }
-
-      .badge {
-        display: inline-block;
-        background: var(--accent);
-        color: #fff;
-        border-radius: 999px;
-        padding: 4px 10px;
-        font-size: 12px;
-        margin-top: 8px;
-      }
-
-      .tags,
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .tag {
-        border: 1px solid var(--line);
-        background: #fff;
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-size: 14px;
-      }
-
-      .chip {
-        background: rgba(44, 76, 99, 0.12);
-        border: 1px solid rgba(44, 76, 99, 0.25);
-        padding: 8px 14px;
-        border-radius: 999px;
-        font-size: 14px;
-      }
-
-      .quote {
-        margin: 16px 0 0;
-        padding: 14px 18px;
-        border-left: 4px solid var(--accent);
-        background: rgba(196, 90, 43, 0.08);
-        color: var(--muted);
-        line-height: 1.7;
-      }
-
-      .contact-card {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 18px;
-      }
-
-      .contact-card p {
-        margin: 0;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .footer {
-        margin-top: 30px;
-        text-align: center;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      [data-reveal] {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.8s ease, transform 0.8s ease;
-      }
-
-      [data-reveal].is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      @media (max-width: 960px) {
-        .hero {
-          grid-template-columns: 1fr;
-        }
-
-        .split-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .contact-card {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-      }
-
-      @media (max-width: 720px) {
-        .nav-links {
-          display: none;
-        }
-
-        .hero-summary {
-          max-width: none;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        [data-reveal] {
-          opacity: 1;
-          transform: none;
-          transition: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="assets/site.css" />
   </head>
-  <body>
-    <div class="page">
-      <nav class="top-nav" data-reveal>
-        <div class="logo">Pan Guan Ting</div>
+  <body data-page="home">
+    <div class="site">
+      <nav class="top-nav" data-reveal style="--delay: 0.05s">
+        <div class="logo">PAN GUAN TING</div>
         <div class="nav-links">
-          <a href="#about">關於</a>
-          <a href="#experience">經歷</a>
+          <a href="#about">簡介</a>
           <a href="#skills">技能</a>
-          <a href="#future">方向</a>
+          <a href="#experience">經歷</a>
+          <a href="#education">學歷</a>
+          <a href="#portfolio">作品集</a>
           <a href="#contact">聯絡</a>
         </div>
       </nav>
 
-      <header class="hero" data-reveal>
+      <header class="hero" data-reveal style="--delay: 0.12s">
         <div>
-          <div class="eyebrow">AI Researcher</div>
-          <h1>潘冠廷</h1>
-          <div class="hero-tagline">深度學習｜3D 點雲｜系統整合</div>
-          <p class="hero-summary">
-            資工碩士研究者，專注於醫療影像與自駕場景的 AI 應用，擅長模型訓練、
-            系統部署與資料管線整合。
-          </p>
-          <div class="cta-row">
-            <a class="btn" href="mailto:inkzs99@gmail.com">聯絡我</a>
-            <a class="btn ghost" href="#experience">查看經歷</a>
+          <div class="eyebrow" data-text="role">AI 工程師 / Computer Vision</div>
+          <h1 data-text="name">潘冠廷</h1>
+          <div class="hero-tagline">Resume · Portfolio</div>
+          <p class="hero-summary" data-text="summary"></p>
+              <div class="hero-actions">
+            <a class="btn btn-primary" href="demo.html">作品集</a>
+            <a class="btn btn-ghost" href="mailto:inkzs99@gmail.com" data-mailto>聯絡我</a>
           </div>
         </div>
         <aside class="hero-side">
-          <div class="info-card">
-            <div class="label">學歷</div>
-            <p>東華大學 資訊工程碩士（2021–2025）</p>
-            <p>輔仁大學 統計資訊學士（2016–2020）</p>
-          </div>
-          <div class="info-card">
-            <div class="label">研究焦點</div>
-            <p>HAIC 預後存活率預測、Pillar-based 3D 點雲偵測</p>
-          </div>
-          <div class="info-card">
-            <div class="label">聯絡方式</div>
-            <ul class="contact-list">
-              <li><span>Email</span><a href="mailto:inkzs99@gmail.com">inkzs99@gmail.com</a></li>
-              <li><span>Phone</span><a href="tel:+886910208967">0910-208-967</a></li>
-              <li><span>Location</span>新北市汐止區</li>
-              <li><span>TOEIC</span>700</li>
+          <div class="panel profile-card">
+            <!-- 請將大頭貼存為 assets/profile.jpg -->
+            <img class="avatar" src="assets/profile.jpg" alt="潘冠廷 個人照片" />
+            <div class="panel-title">Profile</div>
+            <ul class="meta-list">
+              <li><span>Email</span> <span data-text="email"></span></li>
+              <li><span>手機</span> <span data-text="phone"></span></li>
+              <li><span>地點</span> <span data-text="location"></span></li>
             </ul>
           </div>
+
         </aside>
       </header>
 
-      <section id="about" class="card" data-reveal>
-        <div class="section-title">
-          <h2>關於我</h2>
-          <p>自傳摘要</p>
+      <section id="about" class="section" data-reveal style="--delay: 0.08s">
+        <div class="section-header">
+          <h2>個人簡介 / 亮點</h2>
+          <p>定位與價值</p>
         </div>
-        <p>
-          出生於台北市，成長於重視教育的家庭，養成獨立自主與負責任的態度。
-          大學奠定統計與資料分析基礎後轉向資訊工程，持續在深度學習理論、
-          系統開發與跨領域合作中累積實作經驗。
-        </p>
-        <div class="quote">
-          我樂於思考與探索新知，面對挑戰保持冷靜與堅持，並將這份韌性投注於研究與開發。
-        </div>
+        <ul class="list" data-list="highlights"></ul>
       </section>
 
-      <section id="experience" class="card" data-reveal>
-        <div class="section-title">
-          <h2>經歷摘要</h2>
-          <p>研究、專案與教學</p>
+      <section id="skills" class="section" data-reveal style="--delay: 0.1s">
+        <div class="section-header">
+          <h2>AI / 技術能力總覽</h2>
+          <p>能力結構與實作</p>
         </div>
-        <div class="split-grid">
+        <div class="split">
           <div>
-            <h3 class="subhead">研究 / 專案</h3>
-            <ul class="list">
-              <li>
-                <strong>醫療影像預後分析</strong>｜與花蓮門諾醫院合作，應用深度學習預測
-                HAIC 病患存活率，成果入選 112 年青年鏈結地方產業專題計畫並發表於
-                2023 核醫學學會年會。
-              </li>
-              <li>
-                <strong>碩論：柱狀特徵 3D 點雲偵測網路</strong>｜提升效率與部署可行性，
-                熟悉多 GPU、Docker 與 Linux 訓練環境。
-              </li>
-              <li>
-                <strong>國科會計畫專案</strong>｜研究與專案執行（111/09–114/06）。
-              </li>
-            </ul>
+            <h3 class="subhead">能力摘要</h3>
+            <ul class="list" data-list="skills_overview"></ul>
           </div>
           <div>
-            <h3 class="subhead">教學 / 指導</h3>
-            <ul class="list">
-              <li>影像處理、電子電路課程助教，支援本地與國際學生課業。</li>
-              <li>協助大學生畢業專題，成果投稿 TANET。</li>
-            </ul>
-            <h3 class="subhead">學歷</h3>
-            <div class="timeline">
-              <div class="timeline-item">
-                東華大學 資訊工程碩士（2021–2025）
-              </div>
-              <div class="timeline-item">
-                輔仁大學 統計資訊學士（2016–2020）
-              </div>
-            </div>
+            <h3 class="subhead">AI 工具</h3>
+            <div class="tags" data-tags="ai_tools"></div>
+            <h3 class="subhead" style="margin-top: var(--step-4)">技術與平台</h3>
+            <div class="tags" data-tags="tech_stack"></div>
+            <h3 class="subhead" style="margin-top: var(--step-4)">系統與自動化</h3>
+            <div class="tags" data-tags="platforms"></div>
           </div>
         </div>
       </section>
 
-      <section class="card" data-reveal>
-        <div class="section-title">
-          <h2>競賽 / 獲獎 / 活動</h2>
-          <p>榮譽與參與</p>
+      <section id="experience" class="section" data-reveal style="--delay: 0.12s">
+        <div class="section-header">
+          <h2>相關經歷</h2>
+          <p>研究 / 專案 / 職務</p>
         </div>
-        <ul class="list">
-          <li>
-            112 年青年鏈結地方產業專題成果補助計畫 入選（112/11）
-            <span class="badge">Hualien Youth Plan</span>
-          </li>
-          <li>
-            2025 CVG IP 入選論文（114/08）
-          </li>
-          <li>
-            基層服務社社員｜前往壽豐溪口國小進行服務（106/2）
-          </li>
-        </ul>
+        <ul class="list" data-list="experience"></ul>
       </section>
 
-      <section id="skills" class="card" data-reveal>
-        <div class="section-title">
-          <h2>技能</h2>
-          <p>技術與工具</p>
+      <section id="education" class="section" data-reveal style="--delay: 0.14s">
+        <div class="section-header">
+          <h2>學歷</h2>
+          <p>教育背景</p>
         </div>
-        <div class="tags">
-          <div class="tag">Python｜資料處理與模型開發</div>
-          <div class="tag">PyTorch｜神經網路建構與訓練</div>
-          <div class="tag">Linux / Windows｜環境管理</div>
-          <div class="tag">Docker｜部署與封裝</div>
-          <div class="tag">Git｜版本控制</div>
-          <div class="tag">多 GPU｜訓練與除錯</div>
-        </div>
+        <div class="timeline" data-timeline="education_timeline"></div>
       </section>
 
-      <section id="future" class="card" data-reveal>
-        <div class="section-title">
-          <h2>未來方向</h2>
-          <p>職涯目標</p>
+      <section id="notes" class="section" data-reveal style="--delay: 0.16s">
+        <div class="section-header">
+          <h2>研究摘要與認證</h2>
+          <p>研究重點與證照</p>
         </div>
-        <p>
-          期望投入 AI 產品研發，關注 API 服務整合與本地端推論，重視資料隱私與
-          fine-tuning 的客製化能力，持續深化在深度學習與系統整合的專業。
-        </p>
+        <ul class="list" data-list="notes"></ul>
       </section>
 
-      <section class="card" data-reveal>
-        <div class="section-title">
-          <h2>興趣</h2>
-          <p>生活中的能量來源</p>
+
+      <section id="portfolio" class="section" data-reveal style="--delay: 0.2s">
+        <div class="section-header">
+          <h2>作品集精選</h2>
+          <p>完整內容請見作品集頁面</p>
         </div>
-        <div class="chips">
-          <div class="chip">羽球</div>
-          <div class="chip">電影</div>
-          <div class="chip">旅行</div>
-          <div class="chip">研究新科技</div>
+        <div class="project-grid" data-project-grid data-limit="2"></div>
+        <div class="hero-actions" style="margin-top: var(--step-4)">
+          <a class="btn btn-primary" href="demo.html">查看全部作品</a>
         </div>
+        <noscript>需要啟用 JavaScript 才能顯示作品集卡片。</noscript>
       </section>
 
-      <section id="contact" class="card" data-reveal>
-        <div class="contact-card">
-          <div>
-            <h2>聯絡</h2>
-            <p>歡迎交流合作或工作機會，Email 是最快的聯絡方式。</p>
+      <section id="contact" class="section" data-reveal style="--delay: 0.22s">
+        <div class="section-header">
+          <h2>聯絡方式</h2>
+          <p>歡迎與我聯繫</p>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Contact</div>
+          <p>如需完整履歷或作品說明，歡迎透過 Email 與我聯絡。</p>
+          <div class="hero-actions" style="margin-top: var(--step-3)">
+            <a class="btn btn-primary" href="mailto:inkzs99@gmail.com" data-mailto>寄信聯絡</a>
+            <a class="btn btn-ghost" href="demo.html">作品集</a>
           </div>
-          <a class="btn" href="mailto:inkzs99@gmail.com">寄信給我</a>
         </div>
       </section>
 
-      <div class="footer">© 2025 潘冠廷｜GitHub Pages</div>
+      <footer class="footer">(c) 2026 潘冠廷 · GitHub Pages</footer>
     </div>
 
-    <script>
-      const revealItems = document.querySelectorAll("[data-reveal]");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
-      revealItems.forEach((item) => observer.observe(item));
-    </script>
+    <script src="assets/resume-data.js"></script>
+    <script src="assets/data.js"></script>
+    <script src="assets/site.js"></script>
   </body>
 </html>
