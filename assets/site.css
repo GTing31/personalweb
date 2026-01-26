@@ -449,8 +449,9 @@ h1 {
   position: relative;
   aspect-ratio: 16 / 10;
   background-image: var(--media-image, linear-gradient(130deg, rgba(192, 138, 90, 0.35), rgba(35, 48, 70, 0.8)));
-  background-size: cover;
+  background-size: contain;
   background-position: center;
+  background-repeat: no-repeat;
   border-bottom: 1px solid var(--line);
   display: grid;
   place-items: center;
@@ -458,6 +459,13 @@ h1 {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-size: 12px;
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .project-body {
@@ -536,6 +544,22 @@ h1 {
   .split {
     grid-template-columns: 1fr;
   }
+}
+
+body[data-page="portfolio"] .hero {
+  grid-template-columns: 1fr;
+}
+
+body[data-page="home"] .project-card {
+  grid-template-columns: 1fr;
+}
+
+body[data-page="home"] .project-media {
+  display: none;
+}
+
+body[data-page="home"] .project-actions {
+  display: none;
 }
 
 @media (min-width: 980px) {

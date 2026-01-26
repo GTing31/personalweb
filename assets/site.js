@@ -75,6 +75,8 @@
     }
   }
 
+  const isPortfolioPage = document.body?.dataset?.page === "portfolio";
+
   const buildCard = (project, index) => {
     const card = document.createElement("article");
     card.className = "project-card";
@@ -96,15 +98,26 @@
     const body = document.createElement("div");
     body.className = "project-body";
 
-    const meta = document.createElement("div");
-    meta.className = "project-meta";
-    meta.innerHTML = `<span>${project.role}</span><span>${project.stack}</span>`;
+    const metaItems = [];
+    if (!isPortfolioPage && project.role) {
+      metaItems.push(project.role);
+    }
+    if (project.stack) {
+      metaItems.push(project.stack);
+    }
 
     const title = document.createElement("h3");
     title.textContent = project.title;
 
     const summary = document.createElement("p");
     summary.textContent = project.summary;
+
+    let meta = null;
+    if (metaItems.length) {
+      meta = document.createElement("div");
+      meta.className = "project-meta";
+      meta.innerHTML = metaItems.map((item) => `<span>${item}</span>`).join("");
+    }
 
     const actions = document.createElement("div");
     actions.className = "project-actions";
@@ -128,7 +141,10 @@
       body.append(badge);
     }
 
-    body.append(meta, title, summary, actions);
+    if (meta) {
+      body.append(meta);
+    }
+    body.append(title, summary, actions);
     card.append(media, body);
     return card;
   };

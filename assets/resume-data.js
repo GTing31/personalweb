@@ -4,9 +4,7 @@
     role: "AI 工程師 / Computer Vision",
     summary:
       "資訊與統計背景讓我能快速把 AI 想法落地成可維運的系統；專注電腦視覺與生成式 AI，熟悉從資料處理、訓練到部署的完整流程。",
-    education: "輔仁大學統計資訊學系 / 東華大學資訊工程所",
-    availability: "每週可上班 5 天",
-    phone: "0910-208-967",
+
     email: "inkzs99@gmail.com",
     location: "新北市汐止區"
   },

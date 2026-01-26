@@ -18,7 +18,7 @@
         <div class="logo">PORTFOLIO</div>
         <div class="nav-links">
           <a href="index.html">首頁</a>
-          <a href="mailto:inkzs99@gmail.com">Email</a>
+          <a href="mailto:inkzs99@gmail.com" data-mailto>Email</a>
         </div>
       </nav>
 
@@ -28,39 +28,112 @@
           <h1>作品集</h1>
           <div class="hero-tagline">Demo Gallery</div>
           <p class="hero-summary">
-            這裡展示四個作品集範例卡片（Placeholder），後續可替換成實際專案圖片與說明。
-            每張卡片可設定外部連結，方便導向完整專案頁面或 Demo。
+            作品集 Demo 區：點擊卡片可前往對應的網站或專案頁面（若有提供連結）。
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="index.html">回首頁</a>
-            <a class="btn btn-ghost" href="mailto:inkzs99@gmail.com">聯絡我</a>
+            <a class="btn btn-ghost" href="mailto:inkzs99@gmail.com" data-mailto>聯絡我</a>
           </div>
         </div>
-        <aside class="hero-side">
-          <div class="panel">
-            <div class="panel-title">使用說明</div>
-            <p>請修改 <strong>assets/data.js</strong> 中的內容，以更新專案資訊與連結。</p>
-          </div>
-          <div class="panel">
-            <div class="panel-title">格式建議</div>
-            <p>建議準備 16:10 比例的縮圖，並維持一致的敘述風格。</p>
-          </div>
-        </aside>
       </header>
 
       <section class="section" data-reveal style="--delay: 0.14s">
         <div class="section-header">
           <h2>Project Gallery</h2>
-          <p>Placeholder × 4</p>
+          <p>共 6 個專案</p>
         </div>
-        <div class="project-grid" data-project-grid></div>
+        <div class="project-grid">
+          <article class="project-card" data-reveal style="--delay: 0.18s">
+            <div class="project-media">
+              <img src="assets/projects/project-01.jpg" alt="WEB2CHAT AI 助理 專案截圖" />
+            </div>
+            <div class="project-body">
+              <span class="badge">RAG / Chatbot</span>
+              <div class="project-meta"><span>Craw4AI · LangChain · Ollama · Python</span></div>
+              <h3>WEB2CHAT AI 助理</h3>
+              <p>
+                示範如何將指定網頁內容自動擷取並轉為可檢索的知識庫，透過 LangChain 串接本地 Ollama 建立 RAG 問答系統，讓使用者能即時查詢並獲得有依據的回答。
+              </p>
+              <div class="project-actions"><a href="https://web2chat.inkting.me/" target="_blank" rel="noopener noreferrer">點此體驗Demo</a></div>
+            </div>
+          </article>
+
+
+            <article class="project-card" data-reveal style="--delay: 0.24s">
+            <div class="project-media">
+              <img src="assets/projects/img.png" alt="kb 示意圖" />
+            </div>
+            <div class="project-body">
+              <span class="badge">購物網頁/AIBot</span>
+              <div class="project-meta"><span>Web · E-commerce · AIbot · Cart Analytics</span></div>
+              <h3>鍵盤購物網站</h3>
+              <p>模擬電商購物流程（商品瀏覽、加入購物車、結帳），並整合 AI 客服即時介紹鍵盤與配件、回答規格與選購問題；同時可分析購物車內容，提供相容性提醒與加購/搭配建議，提升購物決策效率。</p>
+              <div class="project-actions"><a href="https://kbdemo.inkting.me/" target="_blank" rel="noopener noreferrer">點此體驗Demo</a></div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal style="--delay: 0.22s">
+            <div class="project-media">
+              <img src="assets/projects/project-02.jpg" alt="Pillar-based 3D 點雲檢測模型 示意圖" />
+            </div>
+            <div class="project-body">
+              <span class="badge">論文 / 研究</span>
+              <div class="project-meta"><span>3D Vision · Point Cloud · linux environment</span></div>
+              <h3>基於柱狀特徵的輕量化三維點雲檢測網路</h3>
+              <p>將 LiDAR 點雲轉為 pillar 特徵後進行 3D 物件偵測，並在 backbone 加入多尺度特徵融合設計，讓系統在即時性與精準度之間取得更好的平衡。</p>
+
+            </div>
+          </article>
+
+
+
+          <article class="project-card" data-reveal style="--delay: 0.26s">
+            <div class="project-media">
+              <img src="assets/projects/project-03.jpg" alt="HAIC 預後預測影像分析 專案示意" />
+            </div>
+            <div class="project-body">
+              <span class="badge">醫療影像</span>
+              <div class="project-meta"><span>Python · Docker · Deep Learning</span></div>
+              <h3>HAIC 預後預測影像分析</h3>
+              <p>本研究針對接受肝動脈灌注化學治療（HAIC）之病患，建立預後存活率預測模型。
+        "透過改良 ResNet 進行影像特徵提取，並結合病人臨床數據進行整合推論，輸出存活時間評估結果。</p>
+
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal style="--delay: 0.3s">
+            <div class="project-media">
+              <img src="assets/projects/project-04.jpg" alt="自動化流程與工作流 專案示意" />
+            </div>
+            <div class="project-body">
+              <span class="badge">串接整合</span>
+              <div class="project-meta"><span>Automation · Power Automate · Workflow</span></div>
+              <h3>自動化流程與低程式工作流</h3>
+              <p>透過 n8n / Power Automate 串接 LINE / GAS / Teams，將事件觸發、資料處理到多端通知與紀錄回寫自動化，降低人工作業成本。</p>
+
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal style="--delay: 0.34s">
+            <div class="project-media">
+              <img src="assets/projects/project-05.jpg" alt="個人作品集與前端展示 專案示意" />
+            </div>
+            <div class="project-body">
+              <span class="badge">inkting.me</span>
+              <div class="project-meta"><span>HTML · CSS · JS · Deployment</span></div>
+              <h3>個人作品集與前端展示</h3>
+              <p>建置個人作品集網站，採模組化資料結構呈現經歷與作品，並完成 Cloudflare Pages 部署。</p>
+              <div class="project-actions"><a href="https://github.com/GTing31/personalweb" target="_blank" rel="noopener noreferrer">View on Github</a></div>
+            </div>
+          </article>
+        </div>
         <noscript>需要啟用 JavaScript 才能顯示作品集卡片。</noscript>
       </section>
 
       <footer class="footer">(c) 2026 潘冠廷 · Portfolio</footer>
     </div>
 
-    <script src="assets/data.js"></script>
+    <script src="assets/resume-data.js"></script>
     <script src="assets/site.js"></script>
   </body>
 </html>
